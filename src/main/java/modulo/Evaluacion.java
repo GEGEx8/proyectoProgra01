@@ -10,5 +10,6 @@ package modulo;
  */
 public interface Evaluacion {
 
-    public boolean validarRespuesta(String respuesta);
+    boolean evaluar(String respuestaUsuario);
+    String obtenerRetroalimentacion();
 }

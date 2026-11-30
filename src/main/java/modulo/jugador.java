@@ -11,18 +11,18 @@ import java.util.ArrayList;
  * @author gomez
  */
 public class jugador {
-        private String nombre;
+
+    private String nombre;
     private int avanceProyecto;
     private int preparacionExposicion;
     private boolean acuerdoCumplido;
-    
-    
-     // Horario: 2 espacios por día y 5 días
+
+    // Horario: 2 espacios por día y 5 días
     private String[][] agenda;
 
     // Guarda las decisiones que toma durante la historia
     private ArrayList<String> historial;
-    
+
     public jugador(String nombre) {
 
         this.nombre = nombre;
@@ -66,6 +66,5 @@ public class jugador {
     public void setAcuerdoCumplido(boolean acuerdoCumplido) {
         this.acuerdoCumplido = acuerdoCumplido;
     }
-
 
 }
