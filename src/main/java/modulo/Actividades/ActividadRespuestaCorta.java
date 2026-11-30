@@ -10,22 +10,29 @@ import modulo.Actividad;
  *
  * @author arlen
  */
-public class ActividadRespuestaCorta extends Actividad{
-    private String respuestaCorrecta;
+public class ActividadRespuestaCorta extends Actividad {
 
-    public ActividadRespuestaCorta(String enunciado, String respuestaCorrecta) {
-        super(enunciado);
-        this.respuestaCorrecta = respuestaCorrecta;
+    private String[] palabrasClave;
+
+    public ActividadRespuestaCorta(String enunciado, String explicacionEducativa, String[] palabrasClave) {
+        super(enunciado, explicacionEducativa);
+        this.palabrasClave = palabrasClave;
     }
 
     @Override
-    public String tipo() {
-        return "RESPUESTA CORTA";
-    }
+    public boolean evaluar(String respuestaUsuario) {
+        String limpio = respuestaUsuario.trim().toLowerCase();
+        boolean correcto = false;
 
-    @Override
-    public boolean validarRespuesta(String respuesta) {
-        return respuesta.equalsIgnoreCase(respuestaCorrecta);
+        for (int i = 0; i < palabrasClave.length; i++) {
+            if (limpio.contains(palabrasClave[i].toLowerCase())) {
+                correcto = true;
+                break;
+            }
+        }
+
+        setAcierto(correcto);
+        setRespondida(true);
+        return correcto;
     }
-    
 }

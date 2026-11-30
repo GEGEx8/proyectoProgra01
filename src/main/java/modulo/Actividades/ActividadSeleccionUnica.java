@@ -11,31 +11,35 @@ import modulo.Actividad;
  * @author arlen
  */
 public class ActividadSeleccionUnica extends Actividad {
-    private String[] opciones;
-    private String respuestaCorrecta;
 
-    public ActividadSeleccionUnica(String enunciado, String respuestaCorrecta, String[] opciones) {
-        super(enunciado);
+    private String[] opciones;
+    private int indiceCorrecto;
+
+    public ActividadSeleccionUnica(String enunciado, String explicacionEducativa, String[] opciones, int indiceCorrecto) {
+        super(enunciado, explicacionEducativa);
         this.opciones = opciones;
-        this.respuestaCorrecta = respuestaCorrecta;
+        this.indiceCorrecto = indiceCorrecto;
+    }
+
+    @Override
+    public boolean evaluar(String respuestaUsuario) {
+        int seleccion = Integer.parseInt(respuestaUsuario.trim());
+        boolean correcto = (seleccion == indiceCorrecto);
+        setAcierto(correcto);
+        setRespondida(true);
+        return correcto;
     }
 
     public String[] getOpciones() {
         return opciones;
     }
 
-    public String getRespuestaCorrecta() {
-        return respuestaCorrecta;
+    public int getIndiceCorrecto() {
+        return indiceCorrecto;
     }
 
-    @Override
-    public String tipo() {
-        return "SELECCION UNICA";
-    }
-
-    @Override
-    public boolean validarRespuesta(String respuesta) {
-        return respuestaCorrecta.equalsIgnoreCase(respuesta);
+    public void setIndiceCorrecto(int indiceCorrecto) {
+        this.indiceCorrecto = indiceCorrecto;
     }
 
 }

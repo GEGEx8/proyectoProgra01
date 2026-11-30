@@ -4,45 +4,60 @@
  */
 package modulo;
 
+import java.util.ArrayList;
+
 /**
  *
  * @author gomez
  */
 public class dia {
 
-    private String nombre;
-    private String historia;
-    private String[] opciones;
+    private String nombreDia;
+    private String objetivoAprendizaje;
+    private String narracion;
+    private ArrayList<Actividad> actividades;
 
-    public dia(String nombre, String historia, String[] opciones) {
-        this.nombre = nombre;
-        this.historia = historia;
-        this.opciones = opciones;
+    public dia(String nombreDia, String objetivoAprendizaje, String narracion) {
+        this.nombreDia = nombreDia;
+        this.objetivoAprendizaje = objetivoAprendizaje;
+        this.narracion = narracion;
+        this.actividades = new ArrayList<>();
     }
 
-    public String getNombre() {
-        return nombre;
+    public void agregarActividad(Actividad actividad) {
+        this.actividades.add(actividad);
     }
 
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
+    public String getNombreDia() {
+        return nombreDia;
     }
 
-    public String getHistoria() {
-        return historia;
+    public void setNombreDia(String nombreDia) {
+        this.nombreDia = nombreDia;
     }
 
-    public void setHistoria(String historia) {
-        this.historia = historia;
+    public String getObjetivoAprendizaje() {
+        return objetivoAprendizaje;
     }
 
-    public String[] getOpciones() {
-        return opciones;
+    public void setObjetivoAprendizaje(String objetivoAprendizaje) {
+        this.objetivoAprendizaje = objetivoAprendizaje;
     }
 
-    public void setOpciones(String[] opciones) {
-        this.opciones = opciones;
+    public String getNarracion() {
+        return narracion;
     }
 
-   
+    public void setNarracion(String narracion) {
+        this.narracion = narracion;
+    }
+
+    public ArrayList<Actividad> getActividades() {
+        return actividades;
+    }
+
+    public void setActividades(ArrayList<Actividad> actividades) {
+        this.actividades = actividades;
+    }
+
 }

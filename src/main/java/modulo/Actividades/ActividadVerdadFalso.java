@@ -14,30 +14,17 @@ public class ActividadVerdadFalso extends Actividad {
 
     private boolean respuestaCorrecta;
 
-    public ActividadVerdadFalso(String enunciado, boolean respuestaCorrecta) {
-        super(enunciado);
+    public ActividadVerdadFalso(String enunciado, String explicacionEducativa, boolean respuestaCorrecta) {
+        super(enunciado, explicacionEducativa);
         this.respuestaCorrecta = respuestaCorrecta;
     }
 
-    public boolean isRespuestaCorrecta() {
-        return respuestaCorrecta;
-    }
-
     @Override
-    public String tipo() {
-        return "Verdadero o Falso";
+    public boolean evaluar(String respuestaUsuario) {
+        boolean seleccion = Boolean.parseBoolean(respuestaUsuario.trim());
+        boolean correcto = (seleccion == respuestaCorrecta);
+        setAcierto(correcto);
+        setRespondida(true);
+        return correcto;
     }
-
-    @Override
-    public boolean validarRespuesta(String respuesta) {
-        if (respuesta.equalsIgnoreCase("VERDADERO")) {
-            return respuestaCorrecta = true;
-        }
-        if (respuesta.equalsIgnoreCase("FALSO")) {
-            return respuestaCorrecta = false;
-        }
-
-        return false; //No escribio respuesta
-    }
-
 }
