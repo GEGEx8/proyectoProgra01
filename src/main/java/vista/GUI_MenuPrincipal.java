@@ -57,7 +57,7 @@ public class GUI_MenuPrincipal extends javax.swing.JFrame {
         lblTitulo.setForeground(new java.awt.Color(255, 255, 255));
         lblTitulo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblTitulo.setText("Yo vs Yo");
-        pnlBack.add(lblTitulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 50, -1, -1));
+        pnlBack.add(lblTitulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 50, -1, -1));
 
         btnContinuar.setBackground(new java.awt.Color(0, 102, 0));
         btnContinuar.setFont(new java.awt.Font("Rockwell", 1, 24)); // NOI18N
@@ -74,7 +74,7 @@ public class GUI_MenuPrincipal extends javax.swing.JFrame {
         btnSalir.setBorderPainted(false);
         btnSalir.setFocusPainted(false);
         btnSalir.addActionListener(this::btnSalirActionPerformed);
-        pnlBack.add(btnSalir, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 240, -1, -1));
+        pnlBack.add(btnSalir, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 240, 260, -1));
 
         btnNuevo.setBackground(new java.awt.Color(0, 102, 0));
         btnNuevo.setFont(new java.awt.Font("Rockwell", 0, 18)); // NOI18N
@@ -82,7 +82,7 @@ public class GUI_MenuPrincipal extends javax.swing.JFrame {
         btnNuevo.setText("Nueva aventura");
         btnNuevo.setBorderPainted(false);
         btnNuevo.setFocusPainted(false);
-        pnlBack.add(btnNuevo, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 150, -1, -1));
+        pnlBack.add(btnNuevo, new org.netbeans.lib.awtextra.AbsoluteConstraints(192, 150, 260, -1));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);

@@ -12,7 +12,6 @@ import javax.swing.JFormattedTextField;
  * @author Dell
  */
 public class GUI_Registro extends javax.swing.JFrame {
-    
 
     /**
      * Creates new form GUI_Registro
@@ -20,12 +19,11 @@ public class GUI_Registro extends javax.swing.JFrame {
     public GUI_Registro() {
         initComponents();
     }
-    
-    public void ponerNombreListener(ActionListener listener){
-        btnHecho.setActionCommand("Aceptar");
-        btnHecho.setActionCommand("Hecho");
-        btnHecho.addActionListener(listener);
-        btnHecho.addActionListener(listener);
+
+    public void ponerNombreListener(ActionListener listener) {
+        btnAceptar.setActionCommand("Aceptar");
+        btnAceptar.addActionListener(listener);
+       
     }
 
     public JFormattedTextField getTxtNombre() {
@@ -35,11 +33,14 @@ public class GUI_Registro extends javax.swing.JFrame {
     public void setTxtNombre(String nombre) {
         this.txtNombre.setText(nombre);
     }
-    
-    public void limpiar(){
+
+    public String getTextoNombre() {
+        return txtNombre.getText().trim();
+    }
+
+    public void limpiar() {
         txtNombre.setText("");
     }
-    
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -53,7 +54,6 @@ public class GUI_Registro extends javax.swing.JFrame {
         jPanel1 = new javax.swing.JPanel();
         pnlBack = new javax.swing.JPanel();
         lblTitulo = new javax.swing.JLabel();
-        btnHecho = new javax.swing.JButton();
         txtNombre = new javax.swing.JFormattedTextField();
         btnAceptar = new javax.swing.JButton();
 
@@ -69,15 +69,6 @@ public class GUI_Registro extends javax.swing.JFrame {
         lblTitulo.setForeground(new java.awt.Color(255, 255, 255));
         lblTitulo.setText("Inserte su nombre");
         pnlBack.add(lblTitulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 110, 290, 40));
-
-        btnHecho.setBackground(new java.awt.Color(0, 102, 0));
-        btnHecho.setFont(new java.awt.Font("Rockwell", 1, 18)); // NOI18N
-        btnHecho.setForeground(new java.awt.Color(255, 255, 255));
-        btnHecho.setText("Hecho");
-        btnHecho.setBorderPainted(false);
-        btnHecho.setFocusPainted(false);
-        btnHecho.addActionListener(this::btnHechoActionPerformed);
-        pnlBack.add(btnHecho, new org.netbeans.lib.awtextra.AbsoluteConstraints(480, 290, -1, 20));
 
         txtNombre.setBackground(new java.awt.Color(255, 255, 255));
         pnlBack.add(txtNombre, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 160, 180, 30));
@@ -106,18 +97,12 @@ public class GUI_Registro extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void btnHechoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHechoActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btnHechoActionPerformed
-
     /**
      * @param args the command line arguments
      */
-    
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAceptar;
-    private javax.swing.JButton btnHecho;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JLabel lblTitulo;
     private javax.swing.JPanel pnlBack;

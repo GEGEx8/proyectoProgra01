@@ -11,7 +11,6 @@ import java.awt.event.ActionListener;
  * @author arlen
  */
 public class GUI_Personaje extends javax.swing.JFrame {
-    
 
     /**
      * Creates new form GUI_Libro
@@ -19,19 +18,23 @@ public class GUI_Personaje extends javax.swing.JFrame {
     public GUI_Personaje() {
         initComponents();
     }
-    
-    public void perListener(ActionListener listener){
-        btnContinuar.setActionCommand("Continuar");
+
+    public void perListener(ActionListener listener) {
+        btnCoContinuar.setActionCommand("CoContinuar");
         btnHistorial.setActionCommand("Historial");
         btnMenu.setActionCommand("Menu");
         btnProgreso.setActionCommand("Progreso");
         btnReiniciar.setActionCommand("Reiniciar");
-        
-        btnContinuar.addActionListener(listener);
+
+        btnCoContinuar.addActionListener(listener);
         btnHistorial.addActionListener(listener);
         btnMenu.addActionListener(listener);
         btnProgreso.addActionListener(listener);
         btnReiniciar.addActionListener(listener);
+    }
+
+    public void setNombrePersonaje(String nombre) {
+        lblTitulo.setText(nombre);
     }
 
     /**
@@ -45,7 +48,7 @@ public class GUI_Personaje extends javax.swing.JFrame {
 
         pnlBack = new javax.swing.JPanel();
         lblTitulo = new javax.swing.JLabel();
-        btnContinuar = new javax.swing.JButton();
+        btnCoContinuar = new javax.swing.JButton();
         btnMenu = new javax.swing.JButton();
         btnReiniciar = new javax.swing.JButton();
         btnProgreso = new javax.swing.JButton();
@@ -65,13 +68,13 @@ public class GUI_Personaje extends javax.swing.JFrame {
         lblTitulo.setText("Nombre personaje");
         pnlBack.add(lblTitulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 30, 580, -1));
 
-        btnContinuar.setBackground(new java.awt.Color(0, 102, 0));
-        btnContinuar.setFont(new java.awt.Font("Rockwell", 1, 24)); // NOI18N
-        btnContinuar.setForeground(new java.awt.Color(255, 255, 255));
-        btnContinuar.setText("Continuar semana");
-        btnContinuar.setBorderPainted(false);
-        btnContinuar.setFocusPainted(false);
-        pnlBack.add(btnContinuar, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 130, -1, -1));
+        btnCoContinuar.setBackground(new java.awt.Color(0, 102, 0));
+        btnCoContinuar.setFont(new java.awt.Font("Rockwell", 1, 24)); // NOI18N
+        btnCoContinuar.setForeground(new java.awt.Color(255, 255, 255));
+        btnCoContinuar.setText("Continuar semana");
+        btnCoContinuar.setBorderPainted(false);
+        btnCoContinuar.setFocusPainted(false);
+        pnlBack.add(btnCoContinuar, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 130, -1, -1));
 
         btnMenu.setBackground(new java.awt.Color(0, 102, 0));
         btnMenu.setFont(new java.awt.Font("Rockwell", 0, 18)); // NOI18N
@@ -168,7 +171,7 @@ public class GUI_Personaje extends javax.swing.JFrame {
 //    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnContinuar;
+    private javax.swing.JButton btnCoContinuar;
     private javax.swing.JButton btnHistorial;
     private javax.swing.JButton btnMenu;
     private javax.swing.JButton btnProgreso;
