@@ -23,12 +23,17 @@ public class GUI_MenuNiveles extends javax.swing.JFrame {
         btnLunes.setActionCommand("Lunes");
         btnMartes.setActionCommand("Martes");
         btnMiercoles.setActionCommand("Miércoles");
+        btnJueves.setActionCommand("Jueves");
+        btnViernes.setActionCommand("Viernes");
         btnRegresar.setActionCommand("Regresar");
         
         btnLunes.addActionListener(listener);
         btnMartes.addActionListener(listener);
         btnMiercoles.addActionListener(listener);
+        btnJueves.addActionListener(listener);
+        btnViernes.addActionListener(listener);
         btnRegresar.addActionListener(listener);
+        
     }
 
     /**
@@ -47,6 +52,8 @@ public class GUI_MenuNiveles extends javax.swing.JFrame {
         btnMiercoles = new javax.swing.JButton();
         btnLunes = new javax.swing.JButton();
         btnMartes = new javax.swing.JButton();
+        btnViernes = new javax.swing.JButton();
+        btnJueves = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -66,7 +73,6 @@ public class GUI_MenuNiveles extends javax.swing.JFrame {
         btnRegresar.setText("Regresar");
         btnRegresar.setBorderPainted(false);
         btnRegresar.setFocusPainted(false);
-        btnRegresar.addActionListener(this::btnRegresarActionPerformed);
         pnlBack.add(btnRegresar, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 290, 100, 30));
 
         btnMiercoles.setBackground(new java.awt.Color(0, 102, 0));
@@ -92,6 +98,22 @@ public class GUI_MenuNiveles extends javax.swing.JFrame {
         btnMartes.setBorderPainted(false);
         btnMartes.setFocusPainted(false);
         pnlBack.add(btnMartes, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 140, 260, -1));
+
+        btnViernes.setBackground(new java.awt.Color(0, 102, 0));
+        btnViernes.setFont(new java.awt.Font("Rockwell", 0, 18)); // NOI18N
+        btnViernes.setForeground(new java.awt.Color(255, 255, 255));
+        btnViernes.setText("Viernes");
+        btnViernes.setBorderPainted(false);
+        btnViernes.setFocusPainted(false);
+        pnlBack.add(btnViernes, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 260, 260, -1));
+
+        btnJueves.setBackground(new java.awt.Color(0, 102, 0));
+        btnJueves.setFont(new java.awt.Font("Rockwell", 0, 18)); // NOI18N
+        btnJueves.setForeground(new java.awt.Color(255, 255, 255));
+        btnJueves.setText("Jueves");
+        btnJueves.setBorderPainted(false);
+        btnJueves.setFocusPainted(false);
+        pnlBack.add(btnJueves, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 220, 260, -1));
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -120,10 +142,6 @@ public class GUI_MenuNiveles extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void btnRegresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegresarActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btnRegresarActionPerformed
-
     /**
      * @param args the command line arguments
      */
@@ -150,10 +168,12 @@ public class GUI_MenuNiveles extends javax.swing.JFrame {
 //    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnJueves;
     private javax.swing.JButton btnLunes;
     private javax.swing.JButton btnMartes;
     private javax.swing.JButton btnMiercoles;
     private javax.swing.JButton btnRegresar;
+    private javax.swing.JButton btnViernes;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JLabel lblTitulo;
     private javax.swing.JPanel pnlBack;

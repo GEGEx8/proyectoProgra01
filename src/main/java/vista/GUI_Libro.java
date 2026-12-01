@@ -4,19 +4,143 @@
  */
 package vista;
 
-/**
- *
- * @author arlen
- */
-public class GUI_Libro extends javax.swing.JFrame {
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(GUI_Libro.class.getName());
+import java.awt.event.ActionListener;
+import modulo.Actividad;
+import modulo.Actividades.ActividadRespuestaCorta;
+import modulo.Actividades.ActividadSeleccionUnica;
+import modulo.Actividades.ActividadVerdadFalso;
+import modulo.Libro;
+import modulo.dia;
 
-    /**
-     * Creates new form GUI_Libro
-     */
+public class GUI_Libro extends javax.swing.JFrame {
+
+    private javax.swing.ButtonGroup grupoOpciones;
+    private Libro modeloLibro;
+
+    public void libroListener(ActionListener listener) {
+        btnEvaluar.setActionCommand("Evaluar");
+        btnSiguiente.setActionCommand("Siguiente");
+        btnRegresar.setActionCommand("Regresar");
+
+        btnEvaluar.addActionListener(listener);
+        btnSiguiente.addActionListener(listener);
+        btnRegresar.addActionListener(listener);
+    }
+
     public GUI_Libro() {
         initComponents();
+    }
+
+    public void setModeloLibro(Libro modeloLibro) {
+        this.modeloLibro = modeloLibro;
+        actualizarPantalla();
+    }
+
+    private void inicializarGrupoOpciones() {
+        if (grupoOpciones == null) {
+            grupoOpciones = new javax.swing.ButtonGroup();
+            grupoOpciones.add(rbOpcion0);
+            grupoOpciones.add(rbOpcion1);
+            grupoOpciones.add(rbOpcion2);
+        }
+    }
+
+    public void actualizarPantalla() {
+        if (modeloLibro == null) {
+            return;
+        }
+        inicializarGrupoOpciones();
+
+        dia diaActual = modeloLibro.getDiaActualObj();
+        Actividad actividadActual = modeloLibro.obtenerActividadActual();
+
+        lblDia.setText(diaActual.getNombreDia());
+        lblObjetivo.setText(diaActual.getObjetivoAprendizaje());
+        txtNarracion.setText(diaActual.getNarracion());
+        lblProgreso.setText("Actividad " + (modeloLibro.getActividadActualIndex() + 1)
+                + " de " + diaActual.getActividades().size());
+
+        txtEnunciado.setText(actividadActual.getEnunciado());
+        txtRetroalimentacion.setText("");
+        grupoOpciones.clearSelection();
+
+        if (actividadActual instanceof ActividadSeleccionUnica) {
+            ActividadSeleccionUnica su = (ActividadSeleccionUnica) actividadActual;
+            String[] opciones = su.getOpciones();
+
+            txtRetroalimentacion.setEditable(false);
+            rbOpcion0.setVisible(opciones.length > 0);
+            rbOpcion1.setVisible(opciones.length > 1);
+            rbOpcion2.setVisible(opciones.length > 2);
+
+            if (opciones.length > 0) {
+                rbOpcion0.setText(opciones[0]);
+            }
+            if (opciones.length > 1) {
+                rbOpcion1.setText(opciones[1]);
+            }
+            if (opciones.length > 2) {
+                rbOpcion2.setText(opciones[2]);
+            }
+        } else if (actividadActual instanceof ActividadVerdadFalso) {
+            txtRetroalimentacion.setEditable(false);
+            rbOpcion0.setVisible(true);
+            rbOpcion1.setVisible(true);
+            rbOpcion2.setVisible(false);
+
+            rbOpcion0.setText("Verdadero");
+            rbOpcion1.setText("Falso");
+        } else if (actividadActual instanceof ActividadRespuestaCorta) {
+            rbOpcion0.setVisible(false);
+            rbOpcion1.setVisible(false);
+            rbOpcion2.setVisible(false);
+
+            txtRetroalimentacion.setEditable(true);
+            txtRetroalimentacion.setText("");
+            txtRetroalimentacion.requestFocusInWindow();
+        }
+    }
+
+    public boolean tieneSeleccionUnica() {
+        if (modeloLibro != null && modeloLibro.obtenerActividadActual()
+                instanceof ActividadRespuestaCorta) {
+            return !txtRetroalimentacion.getText().trim().isEmpty();
+        }
+        return rbOpcion0.isSelected() || rbOpcion1.isSelected() || rbOpcion2.isSelected();
+    }
+
+    public String obtenerRespuestaSeleccionUnica() {
+        if (modeloLibro != null && modeloLibro.obtenerActividadActual()
+                instanceof ActividadRespuestaCorta) {
+            return txtRetroalimentacion.getText().trim();
+        }
+
+        if (modeloLibro != null && modeloLibro.obtenerActividadActual()
+                instanceof ActividadVerdadFalso) {
+            if (rbOpcion0.isSelected()) {
+                return "Verdadero";
+            }
+            if (rbOpcion1.isSelected()) {
+                return "Falso";
+            }
+            return "";
+        }
+
+        if (rbOpcion0.isSelected()) {
+            return "0";
+        }
+        if (rbOpcion1.isSelected()) {
+            return "1";
+        }
+        if (rbOpcion2.isSelected()) {
+            return "2";
+        }
+        return "";
+    }
+
+    public void mostrarRetroalimentacion(String mensaje) {
+        txtRetroalimentacion.setEditable(false);
+        txtRetroalimentacion.setText(mensaje);
     }
 
     /**
@@ -29,27 +153,85 @@ public class GUI_Libro extends javax.swing.JFrame {
     private void initComponents() {
 
         pnlBack = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
+        lblDia = new javax.swing.JLabel();
+        lblObjetivo = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        txtNarracion = new javax.swing.JTextArea();
+        lblProgreso = new javax.swing.JLabel();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        txtEnunciado = new javax.swing.JTextArea();
+        rbOpcion0 = new javax.swing.JRadioButton();
+        rbOpcion1 = new javax.swing.JRadioButton();
+        rbOpcion2 = new javax.swing.JRadioButton();
+        jScrollPane3 = new javax.swing.JScrollPane();
+        txtRetroalimentacion = new javax.swing.JTextArea();
+        btnEvaluar = new javax.swing.JButton();
+        btnSiguiente = new javax.swing.JButton();
+        btnRegresar = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         pnlBack.setBackground(new java.awt.Color(105, 160, 187));
         pnlBack.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel1.setFont(new java.awt.Font("Rockwell", 2, 18)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel1.setText("Nombre dia");
-        pnlBack.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 20, -1, -1));
+        lblDia.setFont(new java.awt.Font("Rockwell", 2, 18)); // NOI18N
+        lblDia.setForeground(new java.awt.Color(0, 0, 0));
+        lblDia.setText("Nombre dia");
+        pnlBack.add(lblDia, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 20, -1, -1));
+
+        lblObjetivo.setText("Objetivo");
+        pnlBack.add(lblObjetivo, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 20, -1, -1));
+
+        txtNarracion.setColumns(20);
+        txtNarracion.setRows(5);
+        jScrollPane1.setViewportView(txtNarracion);
+
+        pnlBack.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 60, 390, 90));
+
+        lblProgreso.setText("Progreso");
+        pnlBack.add(lblProgreso, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 40, -1, -1));
+
+        txtEnunciado.setColumns(20);
+        txtEnunciado.setRows(5);
+        jScrollPane2.setViewportView(txtEnunciado);
+
+        pnlBack.add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 160, 390, 70));
+
+        rbOpcion0.setText("jRadioButton1");
+        pnlBack.add(rbOpcion0, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 60, -1, -1));
+
+        rbOpcion1.setText("jRadioButton1");
+        pnlBack.add(rbOpcion1, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 90, -1, -1));
+
+        rbOpcion2.setText("jRadioButton1");
+        pnlBack.add(rbOpcion2, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 120, -1, -1));
+
+        txtRetroalimentacion.setColumns(20);
+        txtRetroalimentacion.setRows(5);
+        jScrollPane3.setViewportView(txtRetroalimentacion);
+
+        pnlBack.add(jScrollPane3, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 160, 180, 70));
+
+        btnEvaluar.setText("Evaluar");
+        pnlBack.add(btnEvaluar, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 250, -1, 20));
+
+        btnSiguiente.setText("Siguiente");
+        pnlBack.add(btnSiguiente, new org.netbeans.lib.awtextra.AbsoluteConstraints(540, 310, -1, -1));
+
+        btnRegresar.setText("Regresar");
+        pnlBack.add(btnRegresar, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 310, -1, -1));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(pnlBack, javax.swing.GroupLayout.PREFERRED_SIZE, 643, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addComponent(pnlBack, javax.swing.GroupLayout.DEFAULT_SIZE, 643, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(pnlBack, javax.swing.GroupLayout.PREFERRED_SIZE, 350, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(pnlBack, javax.swing.GroupLayout.PREFERRED_SIZE, 350, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
         );
 
         pack();
@@ -58,30 +240,23 @@ public class GUI_Libro extends javax.swing.JFrame {
     /**
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new GUI_Libro().setVisible(true));
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JLabel jLabel1;
+    private javax.swing.JButton btnEvaluar;
+    private javax.swing.JButton btnRegresar;
+    private javax.swing.JButton btnSiguiente;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JScrollPane jScrollPane3;
+    private javax.swing.JLabel lblDia;
+    private javax.swing.JLabel lblObjetivo;
+    private javax.swing.JLabel lblProgreso;
     private javax.swing.JPanel pnlBack;
+    private javax.swing.JRadioButton rbOpcion0;
+    private javax.swing.JRadioButton rbOpcion1;
+    private javax.swing.JRadioButton rbOpcion2;
+    private javax.swing.JTextArea txtEnunciado;
+    private javax.swing.JTextArea txtNarracion;
+    private javax.swing.JTextArea txtRetroalimentacion;
     // End of variables declaration//GEN-END:variables
 }

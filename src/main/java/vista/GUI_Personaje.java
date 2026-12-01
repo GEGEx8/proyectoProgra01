@@ -37,6 +37,35 @@ public class GUI_Personaje extends javax.swing.JFrame {
         lblTitulo.setText(nombre);
     }
 
+    public void mostrarMensaje(String titulo, String mensaje) {
+        javax.swing.JOptionPane.showMessageDialog(this, mensaje, titulo,
+                javax.swing.JOptionPane.INFORMATION_MESSAGE);
+    }
+
+    public boolean confirmarReinicio() {
+        int opcion = javax.swing.JOptionPane.showConfirmDialog(
+                this,
+                "¿Seguro que deseas reiniciar toda la aventura? Se borrará tu progreso e historial.",
+                "Confirmar reinicio",
+                javax.swing.JOptionPane.YES_NO_OPTION,
+                javax.swing.JOptionPane.WARNING_MESSAGE
+        );
+        return opcion == javax.swing.JOptionPane.YES_OPTION;
+    }
+
+    public void actualizarProgresoDia(int valor, int maximo, String texto) {
+        prgProgresoDia.setMinimum(0);
+        prgProgresoDia.setMaximum(maximo);
+        prgProgresoDia.setValue(valor);
+        prgProgresoDia.setStringPainted(true);
+        prgProgresoDia.setString(texto);
+        lblProgresoDia.setText(texto);
+    }
+
+    public void setTextoProgresoDia(String texto) {
+        lblProgresoDia.setText(texto);
+    }
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always

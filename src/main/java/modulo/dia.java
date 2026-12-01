@@ -59,5 +59,7 @@ public class dia {
     public void setActividades(ArrayList<Actividad> actividades) {
         this.actividades = actividades;
     }
+    
+    
 
 }
