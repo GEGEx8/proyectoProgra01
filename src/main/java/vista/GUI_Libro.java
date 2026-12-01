@@ -28,6 +28,9 @@ public class GUI_Libro extends javax.swing.JFrame {
     }
 
     public GUI_Libro() {
+        this.setSize(970, 470);          // Ancho y alto suficientes para preguntas largas
+    this.setMinimumSize(new java.awt.Dimension(970, 333)); // Evita que se encoja de más
+    this.setLocationRelativeTo(null); // Centra la ventana en la pantalla
         initComponents();
     }
 
@@ -168,6 +171,7 @@ public class GUI_Libro extends javax.swing.JFrame {
         btnEvaluar = new javax.swing.JButton();
         btnSiguiente = new javax.swing.JButton();
         btnRegresar = new javax.swing.JButton();
+        lblFondo = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -175,10 +179,10 @@ public class GUI_Libro extends javax.swing.JFrame {
         pnlBack.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         lblDia.setFont(new java.awt.Font("Rockwell", 2, 18)); // NOI18N
-        lblDia.setForeground(new java.awt.Color(0, 0, 0));
         lblDia.setText("Nombre dia");
         pnlBack.add(lblDia, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 20, -1, -1));
 
+        lblObjetivo.setFont(new java.awt.Font("Segoe UI Black", 1, 12)); // NOI18N
         lblObjetivo.setText("Objetivo");
         pnlBack.add(lblObjetivo, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 20, -1, -1));
 
@@ -188,6 +192,7 @@ public class GUI_Libro extends javax.swing.JFrame {
 
         pnlBack.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 60, 390, 90));
 
+        lblProgreso.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
         lblProgreso.setText("Progreso");
         pnlBack.add(lblProgreso, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 40, -1, -1));
 
@@ -210,7 +215,7 @@ public class GUI_Libro extends javax.swing.JFrame {
         txtRetroalimentacion.setRows(5);
         jScrollPane3.setViewportView(txtRetroalimentacion);
 
-        pnlBack.add(jScrollPane3, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 160, 180, 70));
+        pnlBack.add(jScrollPane3, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 160, 200, 130));
 
         btnEvaluar.setText("Evaluar");
         pnlBack.add(btnEvaluar, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 250, -1, 20));
@@ -221,15 +226,23 @@ public class GUI_Libro extends javax.swing.JFrame {
         btnRegresar.setText("Regresar");
         pnlBack.add(btnRegresar, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 310, -1, -1));
 
+        lblFondo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/estu.jpg"))); // NOI18N
+        lblFondo.setText("jLabel1");
+        lblFondo.setMaximumSize(new java.awt.Dimension(970, 333));
+        lblFondo.setMinimumSize(new java.awt.Dimension(970, 333));
+        pnlBack.add(lblFondo, new org.netbeans.lib.awtextra.AbsoluteConstraints(-320, -860, 2770, 2220));
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(pnlBack, javax.swing.GroupLayout.DEFAULT_SIZE, 643, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addComponent(pnlBack, javax.swing.GroupLayout.PREFERRED_SIZE, 970, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addComponent(pnlBack, javax.swing.GroupLayout.PREFERRED_SIZE, 350, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, Short.MAX_VALUE))
         );
@@ -249,6 +262,7 @@ public class GUI_Libro extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.JLabel lblDia;
+    private javax.swing.JLabel lblFondo;
     private javax.swing.JLabel lblObjetivo;
     private javax.swing.JLabel lblProgreso;
     private javax.swing.JPanel pnlBack;

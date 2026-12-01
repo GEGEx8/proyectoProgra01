@@ -170,6 +170,10 @@ public class Libro {
         this.diaActual = indiceDia;
         this.actividadActual = 0;
     }
+    
+    
+    
+    
 
     public dia getDiaActualObj() {
         return dias[diaActual];

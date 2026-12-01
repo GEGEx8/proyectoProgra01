@@ -57,7 +57,11 @@ public class ControladorLibro implements ActionListener {
         if (lilbro.siguienteActividad()) {
             lili.actualizarPantalla();
         } else {
-            lili.mostrarRetroalimentacion("¡Completaste las actividades de este día!");
+            lili.setVisible(false);
+            GUI_resultados vistaResultados = new GUI_resultados();
+            ControladorResultados controladorResultados = new ControladorResultados(vistaResultados, nive, lilbro);
+            vistaResultados.setLocationRelativeTo(null);
+            vistaResultados.setVisible(true);
         }
     }
 
