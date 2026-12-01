@@ -65,7 +65,8 @@ public class GUI_MenuPrincipal extends javax.swing.JFrame {
         btnContinuar.setText("Continuar aventura");
         btnContinuar.setBorderPainted(false);
         btnContinuar.setFocusPainted(false);
-        pnlBack.add(btnContinuar, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 190, -1, -1));
+        btnContinuar.addActionListener(this::btnContinuarActionPerformed);
+        pnlBack.add(btnContinuar, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 200, 270, -1));
 
         btnSalir.setBackground(new java.awt.Color(0, 102, 0));
         btnSalir.setFont(new java.awt.Font("Rockwell", 0, 18)); // NOI18N
@@ -74,15 +75,15 @@ public class GUI_MenuPrincipal extends javax.swing.JFrame {
         btnSalir.setBorderPainted(false);
         btnSalir.setFocusPainted(false);
         btnSalir.addActionListener(this::btnSalirActionPerformed);
-        pnlBack.add(btnSalir, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 240, 260, -1));
+        pnlBack.add(btnSalir, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 240, 270, -1));
 
         btnNuevo.setBackground(new java.awt.Color(0, 102, 0));
-        btnNuevo.setFont(new java.awt.Font("Rockwell", 0, 18)); // NOI18N
+        btnNuevo.setFont(new java.awt.Font("Rockwell", 1, 24)); // NOI18N
         btnNuevo.setForeground(new java.awt.Color(255, 255, 255));
         btnNuevo.setText("Nueva aventura");
         btnNuevo.setBorderPainted(false);
         btnNuevo.setFocusPainted(false);
-        pnlBack.add(btnNuevo, new org.netbeans.lib.awtextra.AbsoluteConstraints(192, 150, 260, -1));
+        pnlBack.add(btnNuevo, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 160, 270, -1));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -101,6 +102,10 @@ public class GUI_MenuPrincipal extends javax.swing.JFrame {
     private void btnSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalirActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_btnSalirActionPerformed
+
+    private void btnContinuarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnContinuarActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnContinuarActionPerformed
 
     /**
      * @param args the command line arguments

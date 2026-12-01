@@ -51,31 +51,40 @@ public class GUI_resultados extends javax.swing.JFrame {
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         txtResultados.setEditable(false);
+        txtResultados.setBackground(new java.awt.Color(255, 255, 255));
         txtResultados.setColumns(20);
-        txtResultados.setFont(new java.awt.Font("Segoe UI Black", 1, 14)); // NOI18N
+        txtResultados.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        txtResultados.setForeground(new java.awt.Color(0, 0, 0));
         txtResultados.setLineWrap(true);
-        txtResultados.setRows(5);
+        txtResultados.setText("Resultados");
         txtResultados.setWrapStyleWord(true);
         jScrollPane1.setViewportView(txtResultados);
 
-        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 40, 270, 260));
+        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 50, 440, 280));
 
-        lblJugador.setText("jLabel1");
-        jPanel1.add(lblJugador, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 0, 190, 50));
+        lblJugador.setBackground(new java.awt.Color(255, 255, 255));
+        lblJugador.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        lblJugador.setForeground(new java.awt.Color(0, 0, 0));
+        lblJugador.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblJugador.setText("Jugador: Nombre");
+        lblJugador.setOpaque(true);
+        jPanel1.add(lblJugador, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, 440, 30));
 
         btnVolverSemana.setBackground(new java.awt.Color(0, 153, 102));
         btnVolverSemana.setFont(new java.awt.Font("Segoe UI Black", 1, 14)); // NOI18N
-        btnVolverSemana.setText("volver");
+        btnVolverSemana.setForeground(new java.awt.Color(255, 255, 255));
+        btnVolverSemana.setText("Regresar");
         btnVolverSemana.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         btnVolverSemana.addActionListener(this::btnVolverSemanaActionPerformed);
-        jPanel1.add(btnVolverSemana, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 320, 90, 50));
+        jPanel1.add(btnVolverSemana, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 340, 200, 50));
 
-        btnReiniciarSemana.setBackground(new java.awt.Color(0, 153, 102));
+        btnReiniciarSemana.setBackground(new java.awt.Color(255, 102, 102));
         btnReiniciarSemana.setFont(new java.awt.Font("Segoe UI Black", 1, 14)); // NOI18N
-        btnReiniciarSemana.setText("reiniciar");
+        btnReiniciarSemana.setForeground(new java.awt.Color(255, 255, 255));
+        btnReiniciarSemana.setText("Reiniciar Semana");
         btnReiniciarSemana.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         btnReiniciarSemana.addActionListener(this::btnReiniciarSemanaActionPerformed);
-        jPanel1.add(btnReiniciarSemana, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 320, 110, 50));
+        jPanel1.add(btnReiniciarSemana, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 340, 220, 50));
 
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/estu.jpg"))); // NOI18N
         jLabel1.setText("jLabel1");

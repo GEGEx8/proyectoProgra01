@@ -38,8 +38,7 @@ public class Controlador implements ActionListener {
     }
 
     public void salida() {
-        vista.setLocationRelativeTo(null);
-        vista.setVisible(false);
+        System.exit(0);
     }
 
     public void nuevin() {

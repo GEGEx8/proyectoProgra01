@@ -106,7 +106,7 @@ public class GUI_Personaje extends javax.swing.JFrame {
         pnlBack.add(btnCoContinuar, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 130, -1, -1));
 
         btnMenu.setBackground(new java.awt.Color(0, 102, 0));
-        btnMenu.setFont(new java.awt.Font("Rockwell", 0, 18)); // NOI18N
+        btnMenu.setFont(new java.awt.Font("Rockwell", 1, 18)); // NOI18N
         btnMenu.setForeground(new java.awt.Color(255, 255, 255));
         btnMenu.setText("Menu principal");
         btnMenu.setBorderPainted(false);
@@ -121,7 +121,7 @@ public class GUI_Personaje extends javax.swing.JFrame {
         btnReiniciar.setBorderPainted(false);
         btnReiniciar.setFocusPainted(false);
         btnReiniciar.addActionListener(this::btnReiniciarActionPerformed);
-        pnlBack.add(btnReiniciar, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 270, -1, -1));
+        pnlBack.add(btnReiniciar, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 270, -1, -1));
 
         btnProgreso.setBackground(new java.awt.Color(0, 102, 0));
         btnProgreso.setFont(new java.awt.Font("Rockwell", 0, 18)); // NOI18N
@@ -147,10 +147,11 @@ public class GUI_Personaje extends javax.swing.JFrame {
         pnlBack.add(prgProgresoDia, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 90, 580, 20));
 
         lblProgresoDia.setFont(new java.awt.Font("Blackadder ITC", 0, 18)); // NOI18N
+        lblProgresoDia.setForeground(new java.awt.Color(255, 255, 255));
         lblProgresoDia.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         lblProgresoDia.setLabelFor(prgProgresoDia);
         lblProgresoDia.setText("Nombre dia");
-        pnlBack.add(lblProgresoDia, new org.netbeans.lib.awtextra.AbsoluteConstraints(430, 110, 180, -1));
+        pnlBack.add(lblProgresoDia, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 110, 180, -1));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
