@@ -120,6 +120,7 @@
                 </Property>
                 <Property name="text" type="java.lang.String" value="Mi&#xe9;rcoles"/>
                 <Property name="borderPainted" type="boolean" value="false"/>
+                <Property name="enabled" type="boolean" value="false"/>
                 <Property name="focusPainted" type="boolean" value="false"/>
               </Properties>
               <Constraints>
@@ -162,6 +163,7 @@
                 </Property>
                 <Property name="text" type="java.lang.String" value="Martes"/>
                 <Property name="borderPainted" type="boolean" value="false"/>
+                <Property name="enabled" type="boolean" value="false"/>
                 <Property name="focusPainted" type="boolean" value="false"/>
               </Properties>
               <Constraints>
@@ -183,6 +185,7 @@
                 </Property>
                 <Property name="text" type="java.lang.String" value="Viernes"/>
                 <Property name="borderPainted" type="boolean" value="false"/>
+                <Property name="enabled" type="boolean" value="false"/>
                 <Property name="focusPainted" type="boolean" value="false"/>
               </Properties>
               <Constraints>
@@ -204,6 +207,7 @@
                 </Property>
                 <Property name="text" type="java.lang.String" value="Jueves"/>
                 <Property name="borderPainted" type="boolean" value="false"/>
+                <Property name="enabled" type="boolean" value="false"/>
                 <Property name="focusPainted" type="boolean" value="false"/>
               </Properties>
               <Constraints>

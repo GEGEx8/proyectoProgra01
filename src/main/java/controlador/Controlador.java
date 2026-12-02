@@ -45,6 +45,7 @@ public class Controlador implements ActionListener {
         vista.setVisible(false);
         re.setLocationRelativeTo(per);
         re.setVisible(true);
+        vista.enableContinuar();
     }
 
     public void continua() {
@@ -222,6 +223,7 @@ public class Controlador implements ActionListener {
         if (per.confirmarReinicio()) {
             libro.reiniciarIntento();
             actualizarProgresoPersonaje();
+            ni.disableDias();
             per.mostrarMensaje("Aventura reiniciada", "El progreso y el historial se reiniciaron.");
         }
     }

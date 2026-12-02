@@ -56,6 +56,22 @@ public class ControladorLibro implements ActionListener {
         }
         if (lilbro.siguienteActividad()) {
             lili.actualizarPantalla();
+            if(lilbro.getDiaActual() > 0){
+                switch(lilbro.getDiaActual()){
+                    case 1: //martes
+                        nive.enableMartes();
+                        break;
+                    case 2: //miercoles
+                        nive.enableMiercoles();
+                        break;
+                    case 3: //jueves
+                        nive.enableJueves();
+                        break;
+                    case 4:
+                        nive.enableViernes();
+                        break;
+                }
+            }
         } else {
             lili.setVisible(false);
             GUI_resultados vistaResultados = new GUI_resultados();

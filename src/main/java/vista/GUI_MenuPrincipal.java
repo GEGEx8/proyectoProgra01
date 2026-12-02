@@ -30,6 +30,10 @@ public class GUI_MenuPrincipal extends javax.swing.JFrame {
         btnNuevo.addActionListener(listener);
         btnSalir.addActionListener(listener);
     }
+    
+    public void enableContinuar(){
+        btnContinuar.setEnabled(true);
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -64,6 +68,7 @@ public class GUI_MenuPrincipal extends javax.swing.JFrame {
         btnContinuar.setForeground(new java.awt.Color(255, 255, 255));
         btnContinuar.setText("Continuar aventura");
         btnContinuar.setBorderPainted(false);
+        btnContinuar.setEnabled(false);
         btnContinuar.setFocusPainted(false);
         btnContinuar.addActionListener(this::btnContinuarActionPerformed);
         pnlBack.add(btnContinuar, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 200, 270, -1));

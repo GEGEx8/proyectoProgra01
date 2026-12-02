@@ -35,7 +35,45 @@ public class GUI_MenuNiveles extends javax.swing.JFrame {
         btnRegresar.addActionListener(listener);
         
     }
+    
+    public void enableMartes(){
+        btnMartes.setEnabled(true);
+    }
 
+    public void enableMiercoles(){
+        btnMiercoles.setEnabled(true);
+    }
+    
+    public void enableJueves(){
+        btnJueves.setEnabled(true);
+    }
+
+    public void enableViernes(){
+        btnViernes.setEnabled(true);
+    }
+    
+    public void disableMartes(){
+        btnMartes.setEnabled(false);
+    }
+
+    public void disableMiercoles(){
+        btnMiercoles.setEnabled(false);
+    }
+    
+    public void disableJueves(){
+        btnJueves.setEnabled(false);
+    }
+
+    public void disableViernes(){
+        btnViernes.setEnabled(false);
+    }
+    
+    public void disableDias(){
+        disableMartes();
+        disableMiercoles();
+        disableJueves();
+        disableViernes();
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -80,6 +118,7 @@ public class GUI_MenuNiveles extends javax.swing.JFrame {
         btnMiercoles.setForeground(new java.awt.Color(255, 255, 255));
         btnMiercoles.setText("Miércoles");
         btnMiercoles.setBorderPainted(false);
+        btnMiercoles.setEnabled(false);
         btnMiercoles.setFocusPainted(false);
         pnlBack.add(btnMiercoles, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 180, 260, -1));
 
@@ -96,6 +135,7 @@ public class GUI_MenuNiveles extends javax.swing.JFrame {
         btnMartes.setForeground(new java.awt.Color(255, 255, 255));
         btnMartes.setText("Martes");
         btnMartes.setBorderPainted(false);
+        btnMartes.setEnabled(false);
         btnMartes.setFocusPainted(false);
         pnlBack.add(btnMartes, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 140, 260, -1));
 
@@ -104,6 +144,7 @@ public class GUI_MenuNiveles extends javax.swing.JFrame {
         btnViernes.setForeground(new java.awt.Color(255, 255, 255));
         btnViernes.setText("Viernes");
         btnViernes.setBorderPainted(false);
+        btnViernes.setEnabled(false);
         btnViernes.setFocusPainted(false);
         pnlBack.add(btnViernes, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 260, 260, -1));
 
@@ -112,6 +153,7 @@ public class GUI_MenuNiveles extends javax.swing.JFrame {
         btnJueves.setForeground(new java.awt.Color(255, 255, 255));
         btnJueves.setText("Jueves");
         btnJueves.setBorderPainted(false);
+        btnJueves.setEnabled(false);
         btnJueves.setFocusPainted(false);
         pnlBack.add(btnJueves, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 220, 260, -1));
 
