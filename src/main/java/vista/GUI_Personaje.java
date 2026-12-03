@@ -139,6 +139,7 @@ public class GUI_Personaje extends javax.swing.JFrame {
         btnHistorial.setFocusPainted(false);
         pnlBack.add(btnHistorial, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 220, -1, -1));
 
+        prgProgresoDia.setBackground(new java.awt.Color(51, 51, 51));
         prgProgresoDia.setFont(new java.awt.Font("Rockwell", 0, 24)); // NOI18N
         prgProgresoDia.setForeground(new java.awt.Color(255, 255, 255));
         prgProgresoDia.setValue(50);
